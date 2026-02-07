@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insurance Fraud Detection</title>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Insurance Fraud Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(120deg, #1f4e79, #2e86c1);
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        color: #1f4e79;
+        margin-bottom: 25px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-size: 13px;
+        margin-bottom: 4px;
+        color: #333;
+    }
+
+    input {
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #2e86c1;
+        outline: none;
+        box-shadow: 0 0 4px rgba(46,134,193,0.5);
+    }
+
+    .btn-container {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    button {
+        padding: 12px 40px;
+        font-size: 16px;
+        background: #2e86c1;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #1f4e79;
+    }
+
+    .result {
+        margin-top: 25px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .fraud {
+        background: #fdecea;
+        color: #c0392b;
+    }
+
+    .legit {
+        background: #eafaf1;
+        color: #27ae60;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Insurance Fraud Detection System</h2>
+
+<form action="/predict" method="post">
+    <div class="grid">
+        {% for feature in features %}
+        <div class="field">
+            <label>{{ feature }}</label>
+            <input type="number" step="any" name="{{ feature }}" required>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="btn-container">
+        <button type="submit">Predict Claim</button>
+    </div>
+</form>
+
+{% if prediction_text %}
+    <div class="result 
+        {% if 'Fraud' in prediction_text %}fraud{% else %}legit{% endif %}">
+        {{ prediction_text }}
+    </div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
+
+
+</body>
+</html>
