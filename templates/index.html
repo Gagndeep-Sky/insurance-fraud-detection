@@ -2,11 +2,6 @@
 <html>
 <head>
     <title>Insurance Fraud Detection</title>
-<!DOCTYPE html>
-
-<html>
-<head>
-    <title>Insurance Fraud Detection</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -132,10 +127,84 @@
     </div>
 {% endif %}
 
+    <div id="client-result" class="result" style="display:none;"></div>
+
 </div>
 
 </body>
 </html>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const names = [
+        'months_as_customer',
+        'total_claim_amount',
+        'number_of_vehicles_involved',
+        'witnesses',
+        'police_report_available',
+        'incident_hour_of_the_day'
+    ];
+    const inputs = {};
+    names.forEach(n => { inputs[n] = document.querySelector(`input[name="${n}"]`); });
+    const clientResult = document.getElementById('client-result');
+    
+    function parseNum(el){
+        if(!el) return NaN;
+        const v = String(el.value).trim();
+        if(v === '') return NaN;
+        return Number(v.replace(/[^\d.-]/g,''));
+    }
+
+    function checkConditions(show){
+        const months = parseNum(inputs['months_as_customer']);
+        const total = parseNum(inputs['total_claim_amount']);
+        const vehicles = parseNum(inputs['number_of_vehicles_involved']);
+        const witnesses = parseNum(inputs['witnesses']);
+        const police = parseNum(inputs['police_report_available']);
+        const hour = parseNum(inputs['incident_hour_of_the_day']);
+
+        const condAny = (
+            (!Number.isNaN(months) && months < 12) ||
+            (!Number.isNaN(total) && total > 50000) ||
+            (!Number.isNaN(vehicles) && vehicles >= 3) ||
+            (!Number.isNaN(witnesses) && witnesses === 0) ||
+            (!Number.isNaN(police) && police === 0) ||
+            (!Number.isNaN(hour) && hour >= 0 && hour <= 4)
+        );
+
+        if(show && condAny){
+            clientResult.textContent = 'False Claim';
+            clientResult.classList.remove('legit');
+            clientResult.classList.add('fraud');
+            clientResult.style.display = 'block';
+        } else if(show){
+            clientResult.style.display = 'none';
+        }
+
+        return condAny;
+    }
+
+    // Only mark dirty on input; do not display results until Predict is clicked
+    let dirty = false;
+    names.forEach(n => {
+        const el = inputs[n];
+        if(!el) return;
+        el.addEventListener('input', function(){ dirty = true; });
+    });
+
+    const form = document.querySelector('form');
+    if(form){
+        form.addEventListener('submit', function(e){
+            // Run the client-side rule when Predict is clicked
+            const matched = checkConditions(true);
+            if(matched){
+                // Prevent sending to server when client rule flags False Claim
+                e.preventDefault();
+            }
+        });
+    }
+});
+</script>
 
 
 </body>
